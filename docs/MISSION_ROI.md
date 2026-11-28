@@ -15,6 +15,30 @@ The dataset now has 39 scan cards at a **10-system range**, 38 at a **50-system 
 - If a card shows only non-resource rewards, the resource-only reward is zero and does not represent the mission's total value.
 - Values prefixed with `≈` come from approximate rewards or rounded `M` claim costs shown on scan cards. A reward claim dialog can supply exact figures later; retain the original card observation if it differs.
 
-Run `node scripts/mission-roi.mjs` from the repository root to print the complete comparison table, or add `--scan-range=150` (or 10/50) to show one scan-range set. Rebuild the Excel workbook with `node scripts/build-mission-workbook.mjs` after updating the JSON.
+Run `node scripts/mission-roi.mjs` from the repository root to print the complete comparison table, or add `--scan-range=150` (or 10/50) to show one scan-range set.
+
+## Rebuild the workbook
+
+The verified offline environment is Codex Workspace Dependencies bundle `26.1123.11515`, its Node.js `24.22.3`, and its bundled private `@oai/artifact-tool` `2.8.194`. Obtain the Node.js executable and Node.js packages paths from the workspace dependencies loader. The workspace bundle supplies the package and its dependencies.
+
+From a clean Windows checkout, run the following in PowerShell. Use a disposable checkout to compare the output without overwriting the checked-in workbook.
+
+```powershell
+$node = '<Node.js executable path from Workspace Dependencies>'
+$runtimeModules = '<Node.js packages path from Workspace Dependencies>'
+$manifest = Get-Content -Raw -LiteralPath (Join-Path $runtimeModules '@oai/artifact-tool/package.json') | ConvertFrom-Json
+if ((& $node --version) -ne 'v24.22.3' -or $manifest.version -ne '2.8.194') {
+    throw 'Use the documented workspace dependency versions.'
+}
+$preview = 'outputs/mission-roi-research'
+New-Item -ItemType Directory -Path $preview -Force | Out-Null
+New-Item -ItemType Junction -Path (Join-Path $preview 'node_modules') -Target $runtimeModules | Out-Null
+$env:TZ = 'UTC'
+& $node scripts/build-mission-workbook.mjs
+```
+
+The junction setup is for a clean checkout. On repeat builds, reuse the junction after confirming it still points to the pinned bundle. The builder writes preview images under `outputs/mission-roi-research/` and the workbook to `downloads/orion-mission-research.xlsx`.
+
+On November 28, 2026, an offline rebuild matched all three worksheet names, the 148 source records in order, the 28 table columns, and the checked-in cell values, formulas and cached formula results. The XLSX archive bytes differed. Compare the workbook contents when checking rebuilt output and keep the checked-in workbook as the exact recovery copy.
 
 For future screenshot batches, give the selected scan reach once for the batch and include up to four complete mission cards per image. Keep the card's stars, mode, level, waves, duration, mission Distance, possible rewards, and Lithium cost visible; move the cursor away from the cost. If a value is still hidden, keep it unknown until a clearer image arrives. Record each card separately and do not combine repeated mission templates.

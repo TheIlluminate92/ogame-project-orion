@@ -47,6 +47,8 @@ Then follow these limits:
 
 Raw PTS observation records and the incomplete reward-scaling concept remain in `data/orion-data.js`. The working comparison database lives in `data/mission-roi-samples.json`; its Excel workbook is published at `downloads/orion-mission-research.xlsx`. General lessons appear on Missions with provisional wording.
 
+November 28 workbook checkpoint: the [pinned offline rebuild](MISSION_ROI.md#rebuild-the-workbook) reproduced the checked-in workbook contents. The rebuild generated different XLSX archive bytes, and the tracked workbook was preserved.
+
 ## Highest-priority evidence gaps
 
 1. Verify higher-level Anomaly Analysis Center costs against its user-provided base values and shared ×1.5 curve.
