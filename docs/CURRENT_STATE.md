@@ -11,11 +11,12 @@ Target game version: **OGame PTS v13.1.0 / Project Orion**
 - Repository: https://github.com/TheIlluminate92/ogame-project-orion
 - Live site: https://theilluminate92.github.io/ogame-project-orion/
 - Publishing source: `main` branch, repository root
-- Latest verified deployment: revision 0.19.3 on 2026-10-02
+- Latest GitHub Pages build recorded here: revision 0.19.6 at `c74ecf5f20327dd44bd8fccb562c566088e85198`, built on November 27, 2026 at 15:02 CST. [Pages deployment](https://github.com/TheIlluminate92/ogame-project-orion/deployments/8119255854) · [Successful Actions run](https://github.com/TheIlluminate92/ogame-project-orion/actions/runs/46067568105)
+- Changes since the November 13 Pages build affected documentation and CI. Guide code and data remain at revision 0.19.6.
 
-Revision 0.19.3 is the latest deployment verified on GitHub Pages. Revisions 0.19.4 through 0.19.6 are prepared locally pending the user's push. Revisioned data and script URLs prevent an older cached data file from overriding newly deployed HTML.
+The earlier 0.19.3 live-site check remains dated October 2, 2026. The November 27 platform receipt identifies the deployed commit. Independent browser and recovery acceptance remain open. Revisioned data and script URLs prevent an older cached data file from overriding newly deployed HTML.
 
-Future revisions should be treated as published only after the Pages build and the live revision have been checked.
+The local 0.19.7 candidate remains held for owner approval. Verify any future Pages build against its exact approved commit and record the live revision check separately.
 
 ## Current site structure
 

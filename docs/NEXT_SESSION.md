@@ -15,8 +15,8 @@ This documentation update leaves the guide version, formulas and evidence dates 
 - Current revision: **0.19.6**
 - Branch: `main`
 - Mission dataset: 39 ten-system, 38 fifty-system, and 70 150-system scan cards plus one collected reward sample; workbook generated from the JSON source using `scripts/build-mission-workbook.mjs`.
-- Deployment evidence at this checkpoint: revision 0.19.3 was the latest verified on GitHub Pages. Revisions 0.19.4 through 0.19.6 were prepared locally. Verify current source and published revision separately.
-- Working tree at handoff: revision 0.19.6 mission data and workbook are locally prepared; preserve the unrelated local `ERIS_STATE.md`
+- Deployment: GitHub Pages built revision 0.19.6 from `c74ecf5` on November 27, 2026. See the [deployment evidence](CURRENT_STATE.md#deployment) for the exact commit and remaining acceptance.
+- Local release work: 0.19.7 remains held for owner approval. Preserve the separate candidate and the unrelated local `ERIS_STATE.md`.
 
 Read `AGENTS.md`, then `docs/CURRENT_STATE.md`, before making changes. `data/orion-data.js` is the factual source of truth.
 
